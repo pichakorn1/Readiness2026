@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Family Stewardship Readiness — Union Wealth</title>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --r:#EE202E;--m:#9A1220;--g:#434345;--lg:#F7F3EC;
+  --fin:#185FA5;--hum:#2E7D52;--int:#B45309;--soc:#5B21B6;
+  --fin-bg:#EFF6FF;--hum-bg:#F0FDF4;--int-bg:#FFFBEB;--soc-bg:#F5F3FF;
+  --border:#E5E7EB;--text:#1F2937;--muted:#6B7280;--subtle:#9CA3AF;
+  --surface:#FFFFFF;--bg:#F9FAFB;
+}
+body{font-family:'Prompt',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:15px;line-height:1.6}
+
+/* ── Top bar ── */
+.topbar{background:var(--g);padding:14px 24px;display:flex;align-items:center;justify-content:space-between}
+.topbar-logo{display:flex;align-items:center;gap:10px}
+.logo-mark{width:32px;height:32px;background:var(--r);border-radius:4px;display:flex;align-items:center;justify-content:center}
+.logo-mark svg{width:20px;height:20px;fill:white}
+.logo-text{color:white;font-size:14px;font-weight:500;letter-spacing:.5px}
+.topbar-badge{background:rgba(255,255,255,.12);color:rgba(255,255,255,.8);font-size:11px;padding:4px 10px;border-radius:20px}
+
+/* ── Hero ── */
+.hero{background:var(--surface);border-bottom:1px solid var(--border);padding:32px 24px 28px}
+.hero-inner{max-width:680px;margin:0 auto}
+.hero-eyebrow{font-size:11px;font-weight:500;color:var(--r);letter-spacing:2px;text-transform:uppercase;margin-bottom:10px}
+.hero-title{font-size:26px;font-weight:600;color:var(--text);line-height:1.2;margin-bottom:6px}
+.hero-sub{font-size:13px;color:var(--muted);margin-bottom:20px;line-height:1.6}
+.hero-meta{display:flex;gap:16px;flex-wrap:wrap}
+.meta-pill{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:5px}
+.meta-dot{width:7px;height:7px;border-radius:50%}
+
+/* ── Step 1: Intro form ── */
+.page{display:none;max-width:680px;margin:0 auto;padding:28px 24px}
+.page.active{display:block}
+
+.intro-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:24px;margin-bottom:20px}
+.intro-title{font-size:15px;font-weight:500;margin-bottom:6px}
+.intro-body{font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:16px}
+.intro-body-en{font-size:12px;color:var(--subtle);line-height:1.6;font-style:italic;padding-left:12px;border-left:2px solid var(--border)}
+
+.field-group{margin-bottom:18px}
+.field-label{font-size:12px;font-weight:500;color:var(--text);margin-bottom:6px;display:block}
+.field-label-en{font-size:11px;color:var(--subtle);font-style:italic;font-weight:400;margin-left:6px}
+.field-input{width:100%;padding:10px 14px;border:1px solid var(--border);border-radius:8px;font-family:'Prompt',sans-serif;font-size:14px;color:var(--text);background:var(--surface);outline:none;transition:border-color .15s}
+.field-input:focus{border-color:var(--r)}
+.field-select{width:100%;padding:10px 14px;border:1px solid var(--border);border-radius:8px;font-family:'Prompt',sans-serif;font-size:14px;color:var(--text);background:var(--surface);outline:none;cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236B7280' d='M6 8L1 3h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+.field-select:focus{border-color:var(--r)}
+
+.privacy-note{background:var(--lg);border-radius:8px;padding:14px;font-size:12px;color:var(--muted);line-height:1.6;border-left:3px solid var(--r)}
+.privacy-note strong{color:var(--text);display:block;margin-bottom:4px}
+
+/* ── Capital nav ── */
+.cap-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:20px;position:sticky;top:0;background:var(--bg);padding:12px 0;z-index:10;border-bottom:1px solid var(--border)}
+.cap-btn{padding:10px 4px;border:1px solid var(--border);border-radius:8px;cursor:pointer;background:var(--surface);text-align:center;transition:all .15s}
+.cap-btn.done{background:#F0FDF4;border-color:#86EFAC}
+.cap-btn.active{border-width:2px}
+.cap-btn[data-cap=fin].active{border-color:var(--fin);background:var(--fin-bg)}
+.cap-btn[data-cap=hum].active{border-color:var(--hum);background:var(--hum-bg)}
+.cap-btn[data-cap=int].active{border-color:var(--int);background:var(--int-bg)}
+.cap-btn[data-cap=soc].active{border-color:var(--soc);background:var(--soc-bg)}
+.cap-btn-tag{font-size:9px;color:var(--subtle);letter-spacing:.5px;text-transform:uppercase}
+.cap-btn-name{font-size:12px;font-weight:500;margin-top:1px}
+.cap-btn[data-cap=fin] .cap-btn-name{color:var(--fin)}
+.cap-btn[data-cap=hum] .cap-btn-name{color:var(--hum)}
+.cap-btn[data-cap=int] .cap-btn-name{color:var(--int)}
+.cap-btn[data-cap=soc] .cap-btn-name{color:var(--soc)}
+.cap-btn-prog{font-size:10px;color:var(--subtle);margin-top:2px}
+.cap-btn.done .cap-btn-prog{color:#16A34A}
+
+/* ── Section header ── */
+.sec-header{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:18px 20px;margin-bottom:16px}
+.sec-header-top{display:flex;align-items:flex-start;gap:12px;margin-bottom:10px}
+.sec-color-bar{width:4px;border-radius:2px;flex-shrink:0;align-self:stretch;min-height:40px}
+.sec-color-bar.fin{background:var(--fin)}
+.sec-color-bar.hum{background:var(--hum)}
+.sec-color-bar.int{background:var(--int)}
+.sec-color-bar.soc{background:var(--soc)}
+.sec-title{font-size:17px;font-weight:600;line-height:1.2}
+.sec-title.fin{color:var(--fin)}
+.sec-title.hum{color:var(--hum)}
+.sec-title.int{color:var(--int)}
+.sec-title.soc{color:var(--soc)}
+.sec-sub{font-size:12px;color:var(--muted);margin-top:3px;font-style:italic}
+.sec-why{background:var(--lg);border-radius:6px;padding:10px 12px;font-size:12px;color:var(--muted);line-height:1.6}
+.sec-why strong{color:var(--text);font-weight:500}
+.hw-tag{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:500;padding:3px 8px;border-radius:10px;margin-left:8px;vertical-align:middle}
+.hw-tag.hw{background:#DBEAFE;color:#1E40AF}
+.hw-tag.sw{background:#D1FAE5;color:#065F46}
+
+/* ── Questions ── */
+.q-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:18px 20px;margin-bottom:10px;transition:border-color .15s}
+.q-card.answered{border-color:var(--border)}
+.q-num{font-size:11px;font-weight:500;color:var(--subtle);margin-bottom:6px;letter-spacing:.5px}
+.q-text-th{font-size:14px;font-weight:500;color:var(--text);line-height:1.5;margin-bottom:4px}
+.q-text-en{font-size:12px;color:var(--muted);line-height:1.5;margin-bottom:12px;font-style:italic}
+.q-framework{font-size:11px;color:var(--subtle);margin-bottom:12px;padding:6px 10px;background:var(--bg);border-radius:5px}
+.q-framework span{font-weight:500;color:var(--muted)}
+
+.scale-wrap{display:flex;gap:5px;margin-bottom:6px}
+.scale-opt{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer}
+.scale-circle{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;color:var(--muted);transition:all .15s;background:var(--surface)}
+.scale-opt:hover .scale-circle{border-color:var(--subtle);background:var(--bg)}
+.scale-opt.sel-fin .scale-circle{background:var(--fin);border-color:var(--fin);color:white}
+.scale-opt.sel-hum .scale-circle{background:var(--hum);border-color:var(--hum);color:white}
+.scale-opt.sel-int .scale-circle{background:var(--int);border-color:var(--int);color:white}
+.scale-opt.sel-soc .scale-circle{background:var(--soc);border-color:var(--soc);color:white}
+.scale-val-label{font-size:9px;color:var(--subtle);text-align:center;line-height:1.3}
+
+.scale-anchor{display:flex;justify-content:space-between;font-size:10px;color:var(--subtle);padding:0 4px;margin-top:2px}
+
+/* ── Navigation ── */
+.nav-bar{display:flex;gap:10px;align-items:center;margin-top:24px;padding-top:20px;border-top:1px solid var(--border)}
+.btn{padding:10px 20px;border-radius:8px;font-family:'Prompt',sans-serif;font-size:13px;font-weight:500;cursor:pointer;transition:all .15s;border:1px solid var(--border);background:var(--surface);color:var(--text)}
+.btn:hover{background:var(--bg)}
+.btn-primary{background:var(--r);color:white;border-color:var(--r)}
+.btn-primary:hover{background:var(--m);border-color:var(--m)}
+.btn-ghost{border:none;background:none;color:var(--muted)}
+.btn-ghost:hover{color:var(--text)}
+.nav-progress{flex:1;text-align:right;font-size:12px;color:var(--subtle)}
+
+/* ── Results ── */
+.results-hero{background:var(--g);color:white;padding:28px 24px}
+.results-inner{max-width:680px;margin:0 auto}
+.results-tag{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.6);margin-bottom:8px}
+.results-title{font-size:22px;font-weight:600;margin-bottom:4px}
+.results-sub{font-size:13px;color:rgba(255,255,255,.7)}
+.results-code{font-size:11px;color:rgba(255,255,255,.5);margin-top:8px}
+
+.results-page{max-width:680px;margin:0 auto;padding:24px}
+
+.score-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}
+.score-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px}
+.score-top{display:flex;align-items:baseline;gap:6px;margin-bottom:8px}
+.score-big{font-size:32px;font-weight:600;line-height:1}
+.score-big.fin{color:var(--fin)}
+.score-big.hum{color:var(--hum)}
+.score-big.int{color:var(--int)}
+.score-big.soc{color:var(--soc)}
+.score-denom{font-size:14px;color:var(--subtle)}
+.score-name{font-size:12px;color:var(--muted);flex:1;text-align:right}
+.score-track{background:var(--bg);border-radius:4px;height:5px;margin:6px 0}
+.score-fill{height:5px;border-radius:4px;transition:width .6s ease}
+.score-fill.fin{background:var(--fin)}
+.score-fill.hum{background:var(--hum)}
+.score-fill.int{background:var(--int)}
+.score-fill.soc{background:var(--soc)}
+.score-focus{font-size:11px;color:var(--muted);line-height:1.4}
+
+.gap-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:18px;margin-bottom:12px}
+.gap-card-title{font-size:13px;font-weight:500;color:var(--text);margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--border)}
+.gap-row{display:flex;align-items:flex-start;gap:12px;padding:10px 0;border-bottom:1px solid var(--bg)}
+.gap-row:last-child{border-bottom:none;padding-bottom:0}
+.gap-num{font-size:18px;font-weight:600;width:28px;flex-shrink:0;text-align:center;line-height:1.2}
+.gap-num.fin{color:var(--fin)}
+.gap-num.hum{color:var(--hum)}
+.gap-num.int{color:var(--int)}
+.gap-num.soc{color:var(--soc)}
+.gap-body{}
+.gap-cap-name{font-size:13px;font-weight:500;color:var(--text)}
+.gap-score-line{font-size:11px;color:var(--subtle);margin-top:2px}
+.gap-why{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.5}
+.gap-action{font-size:11px;color:var(--r);font-weight:500;margin-top:4px}
+
+.year1-card{background:var(--lg);border-radius:10px;padding:18px;margin-bottom:12px;border:1px solid rgba(238,32,46,.15)}
+.year1-title{font-size:13px;font-weight:500;color:var(--g);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.year1-badge{background:var(--r);color:white;font-size:10px;padding:2px 8px;border-radius:10px}
+.year1-row{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid rgba(0,0,0,.06);font-size:13px}
+.year1-row:last-child{border-bottom:none}
+.year1-dot{width:6px;height:6px;border-radius:50%;background:var(--r);flex-shrink:0;margin-top:6px}
+.year1-text{color:var(--g);line-height:1.5}
+
+.export-section{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:18px;margin-bottom:12px}
+.export-title{font-size:13px;font-weight:500;margin-bottom:4px}
+.export-sub{font-size:12px;color:var(--muted);margin-bottom:14px}
+.export-code-box{background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:12px;font-family:monospace;font-size:12px;color:var(--muted);line-height:1.8;margin-bottom:12px;white-space:pre-wrap;word-break:break-all}
+
+.btn-full{width:100%;padding:12px;border-radius:8px;font-family:'Prompt',sans-serif;font-size:13px;font-weight:500;cursor:pointer;transition:all .15s;margin-bottom:8px}
+.btn-print{background:var(--g);color:white;border:none}
+.btn-print:hover{background:#333}
+.btn-restart{background:var(--surface);color:var(--text);border:1px solid var(--border)}
+.btn-restart:hover{background:var(--bg)}
+
+@media print{
+  .topbar,.cap-nav,.nav-bar,.export-section,.btn-full{display:none!important}
+  .hero{border:none;padding:16px 0}
+  body{background:white}
+  .score-card,.gap-card,.year1-card{break-inside:avoid}
+}
+@media(max-width:480px){
+  .score-grid{grid-template-columns:1fr}
+  .scale-circle{width:30px;height:30px;font-size:12px}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-logo">
+    <div class="logo-mark">
+      <svg viewBox="0 0 20 20"><path d="M4 16V8l6-6 6 6v8H4z" opacity=".3"/><rect x="7" y="10" width="6" height="6"/></svg>
+    </div>
+    <div class="logo-text">Union Wealth Family Office</div>
+  </div>
+  <div class="topbar-badge">Confidential Assessment</div>
+</div>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Family Stewardship Programme · 2026</div>
+    <div class="hero-title">Multi-Generational Readiness<br>การประเมินความพร้อมข้ามรุ่น</div>
+    <div class="hero-sub">
+      แบบประเมินนี้ช่วยให้ Union Wealth เข้าใจจุดแข็งและจุดที่ต้องพัฒนาของครอบครัว
+      เพื่อออกแบบโปรแกรมที่ตรงกับความต้องการที่แท้จริง<br>
+      <em style="color:var(--subtle)">This assessment helps Union Wealth understand your family's strengths and development areas to design a programme that truly fits.</em>
+    </div>
+    <div class="hero-meta">
+      <div class="meta-pill"><div class="meta-dot" style="background:var(--fin)"></div>4 Capitals Framework</div>
+      <div class="meta-pill"><div class="meta-dot" style="background:var(--hum)"></div>20 questions · ~12 min</div>
+      <div class="meta-pill"><div class="meta-dot" style="background:var(--r)"></div>No right or wrong answers</div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 0: Identity -->
+<div class="page active" id="page-intro">
+  <div class="intro-card">
+    <div class="intro-title">ก่อนเริ่ม — ข้อมูลเบื้องต้น <span style="font-size:12px;color:var(--subtle);font-style:italic">/ Before we begin</span></div>
+    <div class="intro-body">ข้อมูลส่วนนี้ไม่ใช่ชื่อจริงหรือข้อมูลส่วนบุคคล เพื่อปกป้องความเป็นส่วนตัว Union Wealth จะใช้รหัสที่ระบบสร้างให้อัตโนมัติในการเชื่อมโยงกับข้อมูลของคุณ</div>
+    <div class="intro-body-en">This section does not require your real name. A system-generated code will be used to link your responses while protecting your privacy.</div>
+  </div>
+
+  <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:24px;margin-bottom:16px">
+    <div class="field-group">
+      <label class="field-label">Generation ของคุณ <span class="field-label-en">/ Your generation in the family</span></label>
+      <select class="field-select" id="field-gen">
+        <option value="">เลือก / Select...</option>
+        <option value="G1">G1 — ผู้ก่อตั้ง / Founder generation</option>
+        <option value="G2">G2 — ลูก / Children's generation</option>
+        <option value="G3">G3 — หลาน / Grandchildren's generation</option>
+        <option value="Spouse">คู่สมรส / Spouse</option>
+      </select>
+    </div>
+    <div class="field-group">
+      <label class="field-label">ช่วงอายุ <span class="field-label-en">/ Age range</span></label>
+      <select class="field-select" id="field-age">
+        <option value="">เลือก / Select...</option>
+        <option value="under18">ต่ำกว่า 18 ปี / Under 18</option>
+        <option value="18-25">18–25 ปี</option>
+        <option value="26-35">26–35 ปี</option>
+        <option value="36-50">36–50 ปี</option>
+        <option value="50+">50 ปีขึ้นไป / 50+</option>
+      </select>
+    </div>
+    <div class="field-group">
+      <label class="field-label">ประเทศที่อยู่ปัจจุบัน <span class="field-label-en">/ Current country of residence</span></label>
+      <select class="field-select" id="field-country">
+        <option value="">เลือก / Select...</option>
+        <option value="TH">ไทย / Thailand</option>
+        <option value="UK">สหราชอาณาจักร / United Kingdom</option>
+        <option value="AU">ออสเตรเลีย / Australia</option>
+        <option value="US">สหรัฐอเมริกา / United States</option>
+        <option value="SG">สิงคโปร์ / Singapore</option>
+        <option value="OTHER">ประเทศอื่น / Other</option>
+      </select>
+    </div>
+    <div class="field-group" style="margin-bottom:0">
+      <label class="field-label">ปัจจุบันคุณ <span class="field-label-en">/ Current role</span></label>
+      <select class="field-select" id="field-role">
+        <option value="">เลือก / Select...</option>
+        <option value="studying">กำลังเรียนอยู่ / Currently studying</option>
+        <option value="working-family">ทำงานในธุรกิจครอบครัว / Working in family business</option>
+        <option value="working-outside">ทำงานนอกครอบครัว / Working outside family</option>
+        <option value="exploring">กำลังสำรวจเส้นทาง / Exploring options</option>
+        <option value="other">อื่นๆ / Other</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="privacy-note">
+    <strong>ความเป็นส่วนตัว / Privacy</strong>
+    คำตอบทั้งหมดเป็นความลับอย่างเคร่งครัด ไม่มีคำตอบที่ถูกหรือผิด ระบบจะสร้างรหัสไม่ระบุตัวตนให้อัตโนมัติ Union Wealth ใช้ข้อมูลนี้เพื่อออกแบบโปรแกรมเท่านั้น<br>
+    <em>All responses are strictly confidential. There are no right or wrong answers. An anonymous code is auto-generated. Union Wealth uses this only to design your programme.</em>
+  </div>
+
+  <div class="nav-bar">
+    <button class="btn btn-primary" onclick="startAssessment()">เริ่มประเมิน — Begin Assessment →</button>
+  </div>
+</div>
+
+<!-- PAGE 1–4: Assessment (generated by JS) -->
+<div class="page" id="page-assess">
+  <div class="cap-nav" id="cap-nav"></div>
+  <div id="q-area"></div>
+  <div class="nav-bar">
+    <button class="btn btn-ghost" id="btn-prev" onclick="prevCap()">← ก่อนหน้า</button>
+    <button class="btn btn-primary" id="btn-next" onclick="nextCap()">ถัดไป →</button>
+    <div class="nav-progress" id="nav-prog"></div>
+  </div>
+</div>
+
+<!-- PAGE 5: Results -->
+<div class="page" id="page-results">
+  <div id="results-content"></div>
+</div>
+
+<script>
+// ══════════════════════════════════════════════════════
+// DATA — Global Framework Questions (Bilingual)
+// Sources: Stonehage Fleming 4 Pillars, Bessemer Stewardship,
+//          UHNW Institute 10 Domains, FFI Stewardship Theory,
+//          Cresset Experiential Model, JP Morgan Stewardship Research
+// ══════════════════════════════════════════════════════
+const CAPS = [
+  {
+    id:'fin', name:'Financial Capital', nameTH:'ทุนทางการเงิน',
+    hw:true, color:'var(--fin)', cls:'fin',
+    why:'ความมั่งคั่งที่พวกเขาจะดูแล — ทำให้ Big Why จับต้องได้จริง',
+    whyEN:'Wealth they will steward — makes the Big Why tangible and real',
+    framework:'Bessemer Trust 5-Step Preparation + UHNW Institute Domain 2: Integrated Financial Management',
+    questions:[
+      {
+        th:'ฉันรู้ว่าครอบครัวมีสินทรัพย์หลักอะไรบ้าง เช่น ธุรกิจ อสังหาริมทรัพย์ หรือการลงทุน',
+        en:'I know what major assets the family holds, such as businesses, real estate, or investments.',
+        fw:'UHNW Institute Domain 2 · Asset Awareness'
+      },
+      {
+        th:'ฉันเข้าใจว่าธุรกิจหลักของครอบครัวสร้างรายได้และมูลค่าอย่างไร',
+        en:'I understand how the family\'s core business generates income and creates value.',
+        fw:'Bessemer Trust · Business Model Literacy'
+      },
+      {
+        th:'ฉันสามารถบริหารการเงินส่วนตัวของตัวเองได้ เช่น วางแผนงบประมาณและตั้งเป้าหมายการเงิน',
+        en:'I can manage my personal finances, such as budgeting and setting financial goals.',
+        fw:'Bessemer Trust · Start Early Framework · Age-appropriate Financial Responsibility'
+      },
+      {
+        th:'ฉันเข้าใจหลักการพื้นฐานของการลงทุน เช่น ความเสี่ยง ผลตอบแทน และการกระจายการลงทุน',
+        en:'I understand basic investment principles such as risk, return, and diversification.',
+        fw:'Tamarind ABS Module 10 · Investing Fundamentals'
+      },
+      {
+        th:'ฉันรู้จักปรัชญาและค่านิยมด้านการเงินของครอบครัว เช่น แนวทางการลงทุนและการบริหารความเสี่ยง',
+        en:'I am aware of the family\'s financial philosophy and values, such as investment approach and risk management.',
+        fw:'Bessemer Trust · Customize the Curriculum · Family Values Alignment'
+      }
+    ]
+  },
+  {
+    id:'hum', name:'Human Capital', nameTH:'ทุนมนุษย์',
+    hw:false, color:'var(--hum)', cls:'hum',
+    why:'นี่คือที่อยู่ของ Big Why — ตัวตน ความเป็นส่วนหนึ่ง และความภาคภูมิใจในครอบครัว',
+    whyEN:'Where the Big Why lives — identity, belonging, and family pride',
+    framework:'Stonehage Fleming Cultural Capital + FFI 4 Core Questions + JP Morgan Stewardship Research',
+    questions:[
+      {
+        th:'ฉันรู้สึกผูกพันกับครอบครัวและภูมิใจในสิ่งที่ครอบครัวสร้างและยืนหยัดมา',
+        en:'I feel connected to the family and proud of what it has built and stood for.',
+        fw:'JP Morgan Research · Connected Family · Family Pride'
+      },
+      {
+        th:'ฉันสามารถแสดงความคิดเห็นและความต้องการของตัวเองกับ G2 ได้อย่างสบายใจ',
+        en:'I can openly express my opinions and needs to the G2 generation with comfort.',
+        fw:'Stonehage Fleming · Communication as Core Framework · Cresset Reframe 1'
+      },
+      {
+        th:'ฉันมีทิศทางหรือความฝันในชีวิตที่ชัดเจนของตัวเอง ไม่ว่าจะเกี่ยวข้องกับธุรกิจครอบครัวหรือไม่',
+        en:'I have a clear sense of direction or personal dream for my life, whether or not it involves the family business.',
+        fw:'UHNW Institute · Individual Before Collective · Bessemer Inspired not Obligated'
+      },
+      {
+        th:'ฉันมีทักษะในการทำงานร่วมกับผู้อื่นที่มีมุมมองแตกต่างจากตัวเอง',
+        en:'I have skills to collaborate with others who have different perspectives from my own.',
+        fw:'FFI Building Stewardship Culture · Collectivist Orientation'
+      },
+      {
+        th:'ฉันแสดงความสนใจในการมีส่วนร่วมกับครอบครัวในอนาคต แม้ยังไม่รู้ว่าในรูปแบบใด',
+        en:'I show interest in contributing to the family in the future, even if I\'m unsure what form that takes.',
+        fw:'Bessemer Trust · Pull not Push · Stage One Stewardship Transfer'
+      }
+    ]
+  },
+  {
+    id:'int', name:'Intellectual Capital', nameTH:'ทุนทางปัญญา',
+    hw:true, color:'var(--int)', cls:'int',
+    why:'การถ่ายทอดความรู้จะเกิดขึ้นได้ก็ต่อเมื่อ Big Why ถูก Anchor ไว้แล้ว',
+    whyEN:'Knowledge transfer only lands after the Big Why is anchored',
+    framework:'Northern Trust Systematic Storytelling + Cresset Experiential Model + UHNW Domain 7: Rising Generation',
+    questions:[
+      {
+        th:'ฉันรู้ประวัติการก่อตั้งธุรกิจของครอบครัวอย่างละเอียด รวมถึงช่วงเวลาที่ยากและการตัดสินใจสำคัญ',
+        en:'I know the detailed history of how the family business was founded, including difficult periods and key decisions.',
+        fw:'Northern Trust · Storytelling as Stewardship Tool · Founder DNA'
+      },
+      {
+        th:'ครอบครัวมีวิธีที่ชัดเจนในการถ่ายทอดความรู้และปรัชญาจาก G1/G2 ไปยัง G3 อย่างมีโครงสร้าง',
+        en:'The family has a clear, structured way to transfer knowledge and philosophy from G1/G2 to G3.',
+        fw:'Stonehage Fleming Rising Gen Lab · Structured Knowledge Transfer'
+      },
+      {
+        th:'ฉันเข้าใจ Business Model ของธุรกิจหลักในครอบครัวและสามารถอธิบายให้ผู้อื่นเข้าใจได้',
+        en:'I understand the business model of the family\'s main business and can explain it to others.',
+        fw:'Cresset Experiential Learning · Conceptualisation Step · Business Exposure'
+      },
+      {
+        th:'ฉันเคยมีประสบการณ์ตรงกับธุรกิจครอบครัว เช่น ไปเยี่ยมสถานที่ทำงาน ทำงาน part-time หรือนั่งฟัง meeting',
+        en:'I have had direct exposure to the family business, such as visiting the workplace, working part-time, or sitting in on meetings.',
+        fw:'Northern Trust · Exposure Framework · Bessemer Just-in-Time Education'
+      },
+      {
+        th:'G1 หรือ G2 ได้แบ่งปัน "บทเรียนชีวิต" หรือ "สิ่งที่อยากให้จำ" ให้กับฉันโดยตรงและเป็นส่วนตัว',
+        en:'G1 or G2 has personally shared life lessons or things they want me to remember, directly and personally.',
+        fw:'Goldman Sachs · Letter of Wishes Framework · Oral History'
+      }
+    ]
+  },
+  {
+    id:'soc', name:'Social Capital', nameTH:'ทุนทางสังคม',
+    hw:false, color:'var(--soc)', cls:'soc',
+    why:'มรดกที่พวกเขารู้สึกภูมิใจ — เป็นแรงขับหลักของ Big Why',
+    whyEN:'The legacy they feel proud of — core fuel for the Big Why',
+    framework:'JP Morgan Philanthropy Research + Stonehage Fleming Social Capital + UHNW Domain 10: Social Impact',
+    questions:[
+      {
+        th:'ฉันรู้จักและเข้าใจบทบาทและชื่อเสียงของครอบครัวในชุมชน อุตสาหกรรม หรือสังคมที่ครอบครัวเกี่ยวข้อง',
+        en:'I know and understand the family\'s role and reputation in the community, industry, or society it is part of.',
+        fw:'Stonehage Fleming Social Capital · Reputation as Asset'
+      },
+      {
+        th:'ฉันมีเครือข่ายส่วนตัวของตัวเองที่แข็งแกร่งและสามารถสร้างความสัมพันธ์ใหม่กับผู้คนที่หลากหลายได้ดี',
+        en:'I have a strong personal network and can build new relationships with diverse people effectively.',
+        fw:'UHNW Domain 1 · Advisor-Client Relationship · Social Skills Foundation'
+      },
+      {
+        th:'ฉันมีความสนใจหรือมีส่วนร่วมในกิจกรรมเพื่อสังคมหรือการให้กลับสังคมในรูปแบบใดรูปแบบหนึ่ง',
+        en:'I have an interest in or am involved in social contribution or giving back in some form.',
+        fw:'JP Morgan Research · 74% Philanthropically Motivated · Stonehage Programme'
+      },
+      {
+        th:'ฉันตระหนักว่าชื่อเสียงและความไว้วางใจที่ครอบครัวสร้างมาเป็นสินทรัพย์ที่มีค่าและเชื่อมโยงกับตัวฉันด้วย',
+        en:'I am aware that the reputation and trust the family has built is a valuable asset that is also linked to me personally.',
+        fw:'Bessemer Trust · Foster Stewardship · Reputation Continuity'
+      },
+      {
+        th:'ฉันสามารถทำงานและใช้ชีวิตร่วมกับคนจากหลายวัฒนธรรมได้ดี และมองว่าประสบการณ์ข้ามวัฒนธรรมเป็นจุดแข็ง',
+        en:'I can work and live well with people from multiple cultures, and I see cross-cultural experience as a strength.',
+        fw:'Third Culture Identity Framework · FBN International Cross-chapter Learning'
+      }
+    ]
+  }
+];
+
+const LABELS = ['ยังไม่มีเลย\nNot at all','น้อยมาก\nVery little','ปานกลาง\nModerate','ค่อนข้างมาก\nQuite a lot','มากที่สุด\nVery much'];
+const ORDER = ['fin','hum','int','soc'];
+
+let currentCap = 0;
+const answers = {};
+let profileData = {};
+let anonCode = '';
+
+function genCode() {
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  return 'UW-' + Array.from({length:6}, () => chars[Math.floor(Math.random()*chars.length)]).join('');
+}
+
+function startAssessment() {
+  const gen = document.getElementById('field-gen').value;
+  const age = document.getElementById('field-age').value;
+  const country = document.getElementById('field-country').value;
+  const role = document.getElementById('field-role').value;
+  if(!gen||!age||!country||!role){
+    alert('กรุณากรอกข้อมูลให้ครบทุกช่อง\nPlease complete all fields.');
+    return;
+  }
+  profileData = {gen,age,country,role};
+  anonCode = genCode();
+  document.getElementById('page-intro').classList.remove('active');
+  document.getElementById('page-assess').classList.add('active');
+  renderCapNav();
+  renderQuestions();
+}
+
+function renderCapNav() {
+  const nav = document.getElementById('cap-nav');
+  nav.innerHTML = ORDER.map((cid,i) => {
+    const C = CAPS.find(c=>c.id===cid);
+    const answered = C.questions.filter(q=>answers[cid+'_'+C.questions.indexOf(q)]!==undefined).length;
+    const done = answered === C.questions.length;
+    const active = i === currentCap;
+    return `<button class="cap-btn${active?' active':''}${done?' done':''}" data-cap="${cid}" onclick="jumpCap(${i})">
+      <div class="cap-btn-tag">${C.hw?'Hardware':'Software'}</div>
+      <div class="cap-btn-name">${C.nameTH}</div>
+      <div class="cap-btn-prog">${done?'✓ ครบ':answered+'/'+C.questions.length}</div>
+    </button>`;
+  }).join('');
+}
+
+function renderQuestions() {
+  const C = CAPS[currentCap];
+  const area = document.getElementById('q-area');
+  let html = `<div class="sec-header">
+    <div class="sec-header-top">
+      <div class="sec-color-bar ${C.cls}"></div>
+      <div>
+        <div class="sec-title ${C.cls}">${C.nameTH} <span class="hw-tag ${C.hw?'hw':'sw'}">${C.hw?'Hardware':'Software'}</span></div>
+        <div class="sec-sub">${C.name}</div>
+      </div>
+    </div>
+    <div class="sec-why"><strong>Why this matters:</strong> ${C.why}<br><em style="font-size:11px;color:var(--subtle)">${C.whyEN}</em></div>
+  </div>`;
+
+  C.questions.forEach((q,i) => {
+    const key = C.id+'_'+i;
+    const sel = answers[key];
+    html += `<div class="q-card${sel!==undefined?' answered':''}" id="qc-${key}">
+      <div class="q-num">ข้อที่ ${i+1} of ${C.questions.length} · ${C.name}</div>
+      <div class="q-text-th">${q.th}</div>
+      <div class="q-text-en">${q.en}</div>
+      <div class="q-framework"><span>Framework:</span> ${q.fw}</div>
+      <div class="scale-wrap">
+        ${[1,2,3,4,5].map(v=>`
+          <div class="scale-opt${sel===v?' sel-'+C.cls:''}" onclick="selectAns('${key}','${C.cls}',${v})">
+            <div class="scale-circle">${v}</div>
+            <div class="scale-val-label">${LABELS[v-1].replace('\n','<br>')}</div>
+          </div>`).join('')}
+      </div>
+    </div>`;
+  });
+
+  area.innerHTML = html;
+
+  const idx = currentCap;
+  const total = CAPS.length;
+  document.getElementById('nav-prog').textContent = `${ORDER[idx]} · ${idx+1} / ${total}`;
+  document.getElementById('btn-prev').style.visibility = idx===0?'hidden':'visible';
+  document.getElementById('btn-next').textContent = idx===total-1 ? 'ดูผลประเมิน / See Results →' : 'ถัดไป / Next →';
+}
+
+function selectAns(key, cls, val) {
+  answers[key] = val;
+  document.querySelectorAll(`#qc-${key} .scale-opt`).forEach((opt,i) => {
+    opt.classList.toggle('sel-'+cls, i+1===val);
+  });
+  document.getElementById('qc-'+key).classList.add('answered');
+  renderCapNav();
+}
+
+function jumpCap(i) { currentCap=i; renderCapNav(); renderQuestions(); window.scrollTo(0,0); }
+function prevCap() { if(currentCap>0){currentCap--;renderCapNav();renderQuestions();window.scrollTo(0,0);} }
+function nextCap() {
+  if(currentCap < CAPS.length-1){ currentCap++; renderCapNav(); renderQuestions(); window.scrollTo(0,0); }
+  else showResults();
+}
+
+function computeScore(cid) {
+  const C = CAPS.find(c=>c.id===cid);
+  const vals = C.questions.map((_,i)=>answers[cid+'_'+i]||0);
+  const avg = vals.reduce((a,b)=>a+b,0)/vals.length;
+  return parseFloat((avg/5*10).toFixed(1));
+}
+
+function showResults() {
+  const scores = {};
+  ORDER.forEach(c=>{ scores[c]=computeScore(c); });
+  const sorted = ORDER.slice().sort((a,b)=>scores[a]-scores[b]);
+  const date = new Date().toLocaleDateString('th-TH',{year:'numeric',month:'long',day:'numeric'});
+
+  const focusMap = {
+    fin:'พัฒนา Stewardship Mindset และ Financial Intelligence',
+    hum:'สร้าง Leadership, Teamwork และ Family Engagement',
+    int:'สร้างประสบการณ์ตรงกับธุรกิจอย่างมีโครงสร้าง',
+    soc:'สร้าง Contribution Mindset และ Family Identity'
+  };
+  const focusMapEN = {
+    fin:'Develop stewardship mindset and financial intelligence',
+    hum:'Build leadership, teamwork and family engagement',
+    int:'Create structured business exposure',
+    soc:'Build contribution mindset and family identity'
+  };
+  const nameMapTH = {fin:'ทุนทางการเงิน',hum:'ทุนมนุษย์',int:'ทุนทางปัญญา',soc:'ทุนทางสังคม'};
+  const nameMapEN = {fin:'Financial Capital',hum:'Human Capital',int:'Intellectual Capital',soc:'Social Capital'};
+
+  const year1Recs = [
+    'Family Timeline Wall — ฟัง G2 เล่าประวัติธุรกิจโดยตรง ไม่ผ่าน Slide',
+    'G1 Story Session — บันทึก Founder DNA ก่อน Window ปิดลง',
+    'Investment Sandbox — สร้าง Financial Literacy จากการตัดสินใจจริง',
+    'Personal Purpose Statement — Software ก่อน Hardware',
+    'Voluntary Sharing Circle — พื้นที่ปลอดภัยสำหรับทุกเสียง'
+  ];
+  if(scores[sorted[0]] < 5) {
+    year1Recs.unshift(`Priority: ${nameMapTH[sorted[0]]} (${scores[sorted[0]]}/10) ต้องการ Deep-dive Session เฉพาะก่อน Year 2`);
+  }
+
+  const exportData = JSON.stringify({
+    code:anonCode, date, profile:profileData,
+    scores, priority:sorted[0],
+    answered: Object.keys(answers).length
+  }, null, 2);
+
+  let html = `
+  <div style="background:var(--g);color:white;padding:28px 24px;margin:-1px 0">
+    <div style="max-width:680px;margin:0 auto">
+      <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.6);margin-bottom:8px">Readiness Assessment Results · 2026</div>
+      <div style="font-size:22px;font-weight:600;margin-bottom:4px">ผลการประเมินความพร้อม</div>
+      <div style="font-size:13px;color:rgba(255,255,255,.7)">Multi-Generational Readiness · 4 Capitals Framework</div>
+      <div style="font-size:11px;color:rgba(255,255,255,.4);margin-top:8px">รหัส: ${anonCode} · ${profileData.gen} · ${date}</div>
+    </div>
+  </div>
+
+  <div style="max-width:680px;margin:0 auto;padding:24px">
+    <div class="score-grid">
+      ${ORDER.map(cap=>{
+        const s=scores[cap]; const C=CAPS.find(c=>c.id===cap);
+        return `<div class="score-card">
+          <div class="score-top">
+            <div class="score-big ${cap}">${s}</div>
+            <div class="score-denom">/10</div>
+            <div class="score-name">${nameMapTH[cap]}<br><span style="font-size:10px;color:var(--subtle)">${C.hw?'Hardware':'Software'}</span></div>
+          </div>
+          <div class="score-track"><div class="score-fill ${cap}" style="width:${s/10*100}%"></div></div>
+          <div class="score-focus">${focusMap[cap]}<br><em style="font-size:10px;color:var(--subtle)">${focusMapEN[cap]}</em></div>
+        </div>`;
+      }).join('')}
+    </div>
+
+    <div class="gap-card">
+      <div class="gap-card-title">Priority — เรียงจากช่องว่างใหญ่สุด / Ranked by development gap</div>
+      ${sorted.map((cap,i)=>{
+        const s=scores[cap]; const gap=(10-s).toFixed(1);
+        return `<div class="gap-row">
+          <div class="gap-num ${cap}">${['①','②','③','④'][i]}</div>
+          <div class="gap-body">
+            <div class="gap-cap-name">${nameMapTH[cap]} <span style="font-size:11px;font-weight:400;color:var(--muted)">(${nameMapEN[cap]})</span></div>
+            <div class="gap-score-line">${s}/10 · ช่องว่าง ${gap} คะแนน / Gap: ${gap} points</div>
+            <div class="gap-why">${CAPS.find(c=>c.id===cap).why}</div>
+            <div class="gap-action">${focusMap[cap]}</div>
+          </div>
+        </div>`;
+      }).join('')}
+    </div>
+
+    <div class="year1-card">
+      <div class="year1-title">
+        Year 1 Program · August 2026
+        <span class="year1-badge">Personalised</span>
+      </div>
+      ${year1Recs.map(r=>`<div class="year1-row">
+        <div class="year1-dot"></div>
+        <div class="year1-text">${r}</div>
+      </div>`).join('')}
+    </div>
+
+    <div class="export-section">
+      <div class="export-title">ข้อมูลสำหรับส่ง Union Wealth</div>
+      <div class="export-sub">กรุณา Screenshot หรือ Print หน้านี้ แล้วส่งให้ทีม Union Wealth<br><em style="font-size:11px;color:var(--subtle)">Please screenshot or print this page and send to the Union Wealth team.</em></div>
+      <div class="export-code-box">${exportData}</div>
+      <button class="btn-full btn-print" onclick="window.print()">พิมพ์ / Print PDF</button>
+      <button class="btn-full btn-restart" onclick="restart()">ทำแบบประเมินใหม่ / Start over</button>
+    </div>
+  </div>`;
+
+  document.getElementById('results-content').innerHTML = html;
+  document.getElementById('page-assess').classList.remove('active');
+  document.getElementById('page-results').classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function restart() {
+  Object.keys(answers).forEach(k=>delete answers[k]);
+  currentCap=0;
+  document.getElementById('page-results').classList.remove('active');
+  document.getElementById('page-intro').classList.add('active');
+  window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
